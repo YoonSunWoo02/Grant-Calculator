@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 청년정책 계산기 | 숨은 지원금 찾기</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-50 flex justify-center items-start min-h-screen font-sans text-gray-900">
+
+    <div class="app-container max-w-md w-full bg-white min-h-screen shadow-2xl relative flex flex-col">
+        <header class="p-8 pb-4">
+            <div class="flex items-center gap-2 mb-1">
+                <span class="bg-blue-600 text-white text-[10px] px-2 py-1 rounded-full font-bold uppercase tracking-wider">2026 Update</span>
+            </div>
+            <h1 class="text-3xl font-black leading-tight tracking-tight">청년지원금<br><span class="text-blue-600">간편 계산기</span></h1>
+            <p class="text-gray-400 mt-2 text-sm font-medium">전국 모든 지자체 정책이 업데이트되었습니다.</p>
+        </header>
+
+        <div class="px-6 mb-6">
+            <div class="bg-gray-100 h-24 rounded-2xl flex items-center justify-center text-gray-400 text-[10px] border-2 border-dashed border-gray-200">
+                AD SECTION (TOP BANNER)
+            </div>
+        </div>
+
+        <main class="px-6 flex-1">
+            <div class="bg-blue-50 p-6 rounded-[2.5rem] border border-blue-100 space-y-5 shadow-inner">
+                <div class="form-group">
+                    <label class="block text-xs font-bold text-blue-900 mb-2 ml-1">나이 (만)</label>
+                    <input type="number" id="age" placeholder="만 나이를 입력하세요 (예: 24)" class="w-full p-4 rounded-2xl border border-white bg-white focus:ring-4 focus:ring-blue-200 outline-none text-base transition-all">
+                </div>
+                
+                <div class="form-group">
+                    <label class="block text-xs font-bold text-blue-900 mb-2 ml-1">월 소득 (만원)</label>
+                    <input type="number" id="income" placeholder="세전 소득을 입력하세요 (예: 250)" class="w-full p-4 rounded-2xl border border-white bg-white focus:ring-4 focus:ring-blue-200 outline-none text-base transition-all">
+                </div>
+
+                <div class="form-group">
+                    <label class="block text-xs font-bold text-blue-900 mb-2 ml-1">거주 지역</label>
+                    <div class="relative">
+                        <select id="region" class="w-full p-4 rounded-2xl border border-white bg-white focus:ring-4 focus:ring-blue-200 outline-none text-base appearance-none cursor-pointer pr-10">
+                            <option value="" disabled selected>거주하시는 지역을 선택하세요</option>
+                            <option value="seoul">서울특별시</option>
+                            <option value="busan">부산광역시</option>
+                            <option value="daegu">대구광역시</option>
+                            <option value="incheon">인천광역시</option>
+                            <option value="gwangju">광주광역시</option>
+                            <option value="daejeon">대전광역시</option>
+                            <option value="ulsan">울산광역시</option>
+                            <option value="sejong">세종특별자치시</option>
+                            <option value="gyeonggi">경기도</option>
+                            <option value="gangwon">강원특별자치도</option>
+                            <option value="chungbuk">충청북도</option>
+                            <option value="chungnam">충청남도</option>
+                            <option value="jeonbuk">전북특별자치도</option>
+                            <option value="jeonnam">전라남도</option>
+                            <option value="gyeongbuk">경상북도</option>
+                            <option value="gyeongnam">경상남도</option>
+                            <option value="jeju">제주특별자치도</option>
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-blue-600">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 9l-7 7-7-7"></path></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <button onclick="calculateBenefits()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-black py-5 rounded-2xl text-lg shadow-xl shadow-blue-200 transition-all active:scale-[0.98]">
+                    나의 지원금 확인하기
+                </button>
+            </div>
+
+            <div id="result" class="hidden mt-8 animate-slide-up pb-10">
+                <div class="bg-white rounded-[2rem] p-6 border-2 border-blue-600 shadow-2xl relative overflow-hidden">
+                    <h3 class="text-xl font-black text-gray-900 mb-4">✨ 분석 결과</h3>
+                    <ul id="policy-list" class="space-y-4 mb-8"></ul>
+                    <div class="pt-6 border-t border-dashed border-gray-200 text-right">
+                        <p class="text-gray-400 text-xs font-bold uppercase tracking-widest leading-none">Total Estimated Benefits</p>
+                        <p id="total-amount" class="text-4xl font-black text-blue-600 tracking-tighter mt-1"></p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <section class="px-6 mt-12 mb-8 border-t border-gray-100 pt-10">
+            <h2 class="text-xl font-black text-gray-900 mb-6 flex items-center gap-2">
+                <span class="text-2xl">📢</span> 2026 청년 정책 트렌드
+            </h2>
+            
+            <div class="space-y-8">
+                <article class="group cursor-pointer">
+                    <span class="text-blue-600 text-[10px] font-bold uppercase tracking-widest">수도권 정책</span>
+                    <h3 class="text-lg font-bold text-gray-800 group-hover:text-blue-600 transition-colors mt-1 leading-snug">2026 서울시 청년수당, 무엇이 달라졌나?</h3>
+                    <p class="text-sm text-gray-500 mt-2 leading-relaxed">올해부터 서울시는 단순 지원금 지급을 넘어 '진로 설계 서비스'와 연계하여 지원합니다. 신청 자격이 완화되어 더 많은 청년들이 혜택을 볼 것으로 기대됩니다.</p>
+                </article>
+
+                <article class="group cursor-pointer">
+                    <span class="text-green-600 text-[10px] font-bold uppercase tracking-widest">금융 지원</span>
+                    <h3 class="text-lg font-bold text-gray-800 group-hover:text-green-600 transition-colors mt-1 leading-snug">청년도약계좌 2026 금리 및 정부 기여금 총정리</h3>
+                    <p class="text-sm text-gray-500 mt-2 leading-relaxed">최대 5년간 저축하면 정부 기여금을 합쳐 약 5천만 원의 목돈을 만들 수 있는 청년도약계좌. 2026년에는 육아휴직자 및 저소득층 우대 금리가 더욱 강화되었습니다.</p>
+                </article>
+
+                <article class="group cursor-pointer">
+                    <span class="text-purple-600 text-[10px] font-bold uppercase tracking-widest">주거 복지</span>
+                    <h3 class="text-lg font-bold text-gray-800 group-hover:text-purple-600 transition-colors mt-1 leading-snug">지방 청년 '월세 특별지원' 무제한 실시</h3>
+                    <p class="text-sm text-gray-500 mt-2 leading-relaxed">지역 소멸을 막기 위해 비수도권 지자체들이 월세 지원 기간을 대폭 연장했습니다. 이제 소득 기준만 맞으면 거주 기간에 상관없이 지원받을 수 있는 길이 열렸습니다.</p>
+                </article>
+            </div>
+        </section>
+
+        <div class="px-6 mb-8 text-center">
+            <div class="bg-gray-50 h-48 rounded-2xl flex items-center justify-center text-gray-400 text-[10px] border-2 border-dashed border-gray-100">
+                하단 광고 (NATIVE/FEED)
+            </div>
+        </div>
+
+        <footer class="p-8 bg-gray-50 text-center">
+            <p class="text-[10px] text-gray-400 font-medium leading-relaxed">본 정보는 2026 정부 공공데이터를 기반으로 한 시뮬레이션입니다.<br>정확한 신청은 '정부24' 또는 '청년센터'를 확인하세요.</p>
+            <a href="privacy.html" class="underline hover:text-blue-600">개인정보 처리방침</a>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
